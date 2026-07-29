@@ -3,27 +3,30 @@ loaderVersion="[4,)"
 license="MIT"
 
 [[mods]]
-modId="compass_overlay"
+modId="damage_indicator"
 version="${version}"
-displayName="Compass Overlay"
+displayName="Damage Indicator"
 authors="Aether_254"
-description='''Shows the player's cardinal heading and yaw while a compass is present in the inventory.'''
+description='''Shows a fading directional marker around the crosshair when the player takes damage.'''
 
-[[dependencies.compass_overlay]]
+[[mixins]]
+config="damage_indicator.mixins.json"
+
+[[dependencies.damage_indicator]]
 modId="neoforge"
 type="required"
 versionRange="[21.1.219,)"
 ordering="NONE"
 side="CLIENT"
 
-[[dependencies.compass_overlay]]
+[[dependencies.damage_indicator]]
 modId="minecraft"
 type="required"
 versionRange="[1.21.1,1.21.2)"
 ordering="NONE"
 side="CLIENT"
 
-[[dependencies.compass_overlay]]
+[[dependencies.damage_indicator]]
 modId="cloth_config"
 type="required"
 versionRange="[15.0.140,)"

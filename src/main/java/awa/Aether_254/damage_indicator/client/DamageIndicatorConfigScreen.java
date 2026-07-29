@@ -1,6 +1,6 @@
-package awa.Aether_254.compass_overlay.client;
+package awa.Aether_254.damage_indicator.client;
 
-import awa.Aether_254.compass_overlay.CompassOverlayConfig;
+import awa.Aether_254.damage_indicator.DamageIndicatorConfig;
 import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigCategory;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
@@ -9,8 +9,8 @@ import net.minecraft.network.chat.Component;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
-public final class CompassOverlayConfigScreen {
-    private CompassOverlayConfigScreen() {
+public final class DamageIndicatorConfigScreen {
+    private DamageIndicatorConfigScreen() {
     }
 
     public static void register(ModContainer container) {
@@ -18,23 +18,22 @@ public final class CompassOverlayConfigScreen {
     }
 
     private static Screen create(Screen parent) {
-        CompassOverlayConfig.Data config = CompassOverlayConfig.get();
+        DamageIndicatorConfig.Data config = DamageIndicatorConfig.get();
         ConfigBuilder builder = ConfigBuilder.create().setParentScreen(parent)
-            .setTitle(Component.literal("Compass Overlay"));
-        ConfigCategory category = builder.getOrCreateCategory(Component.literal("Overlay"));
+            .setTitle(Component.literal("Damage Indicator"));
+        ConfigCategory category = builder.getOrCreateCategory(Component.literal("Indicator"));
         ConfigEntryBuilder entries = builder.entryBuilder();
         category.addEntry(entries.startBooleanToggle(Component.literal("Enabled"), config.enabled)
             .setDefaultValue(true).setSaveConsumer(value -> config.enabled = value).build());
-        category.addEntry(entries.startBooleanToggle(Component.literal("Require compass in inventory"),
-                config.requireCompass).setDefaultValue(true)
-            .setSaveConsumer(value -> config.requireCompass = value).build());
-        category.addEntry(entries.startIntField(Component.literal("X"), config.x).setDefaultValue(8)
-            .setMin(0).setMax(10000).setSaveConsumer(value -> config.x = value).build());
-        category.addEntry(entries.startIntField(Component.literal("Y"), config.y).setDefaultValue(8)
-            .setMin(0).setMax(10000).setSaveConsumer(value -> config.y = value).build());
+        category.addEntry(entries.startIntField(Component.literal("Duration ticks"), config.durationTicks)
+            .setDefaultValue(40).setMin(5).setMax(200)
+            .setSaveConsumer(value -> config.durationTicks = value).build());
+        category.addEntry(entries.startIntField(Component.literal("Distance from crosshair"),
+                config.distanceFromCenter).setDefaultValue(42).setMin(12).setMax(200)
+            .setSaveConsumer(value -> config.distanceFromCenter = value).build());
         category.addEntry(entries.startBooleanToggle(Component.literal("Text shadow"), config.shadow)
             .setDefaultValue(true).setSaveConsumer(value -> config.shadow = value).build());
-        builder.setSavingRunnable(CompassOverlayConfig::save);
+        builder.setSavingRunnable(DamageIndicatorConfig::save);
         return builder.build();
     }
 }
