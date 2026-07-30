@@ -32,7 +32,7 @@ public final class DamageIndicatorClient {
             double worldAngle = Math.toDegrees(Math.atan2(
                 sourcePosition.x - minecraft.player.getX(),
                 sourcePosition.z - minecraft.player.getZ()));
-            relativeAngle = Mth.wrapDegrees((float) worldAngle - minecraft.player.getYRot());
+            relativeAngle = Mth.wrapDegrees(minecraft.player.getYRot() - (float) worldAngle);
         }
         remainingTicks = DamageIndicatorConfig.get().durationTicks;
     }
